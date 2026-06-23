@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Churn Predictor{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card glass-card p-4">
+            <h5 class="text-white mb-4">Customer Profile Input</h5>
+            <form id="predictionForm" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Gender</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Senior Citizen</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="SeniorCitizen">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Tenure (Months)</label>
+                    <input type="number" class="form-control bg-dark text-white border-secondary" name="tenure" value="12" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Contract Type</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="Contract">
+                        <option value="Month-to-month">Month-to-month</option>
+                        <option value="One year">One year</option>
+                        <option value="Two year">Two year</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Internet Service</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="InternetService">
+                        <option value="Fiber optic">Fiber optic</option>
+                        <option value="DSL">DSL</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Payment Method</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="PaymentMethod">
+                        <option value="Electronic check">Electronic check</option>
+                        <option value="Mailed check">Mailed check</option>
+                        <option value="Bank transfer (automatic)">Bank transfer</option>
+                        <option value="Credit card (automatic)">Credit card</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Monthly Charges ($)</label>
+                    <input type="number" step="0.01" class="form-control bg-dark text-white border-secondary" name="MonthlyCharges" value="70.00" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Total Charges ($)</label>
+                    <input type="number" step="0.01" class="form-control bg-dark text-white border-secondary" name="TotalCharges" value="840.00" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Online Security</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="OnlineSecurity">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Tech Support</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="TechSupport">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Streaming TV</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="StreamingTV">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-secondary small">Device Protection</label>
+                    <select class="form-select bg-dark text-white border-secondary" name="DeviceProtection">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-info w-100 fw-bold py-2">ANALYZE CHURN RISK</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div id="resultContainer" class="d-none">
+            <div class="card glass-card p-4 mb-4 text-center">
+                <h6 class="text-secondary text-uppercase small mb-3">Prediction Result</h6>
+                <div id="riskMeter" class="mb-3">
+                    <!-- Gauge will be injected here -->
+                </div>
+                <h2 id="probabilityText" class="text-white mb-0">0%</h2>
+                <p class="text-secondary small mb-3">Churn Probability</p>
+                <div id="riskBadge" class="badge p-2 px-4 mb-3">LOW RISK</div>
+            </div>
+            
+            <div class="card glass-card p-3">
+                <h6 class="text-white mb-3">Recommended Actions</h6>
+                <div id="recommendationsList">
+                    <!-- Recommendations will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.getElementById("predictionForm").addEventListener("submit", async function(e) {
+    e.preventDefault(); // stop page reload
+
+    const formData = new FormData(this);
+
+    const response = await fetch("/api/predict", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+        alert(data.error);
+        return;
+    }
+
+    // Show result container
+    document.getElementById("resultContainer").classList.remove("d-none");
+
+    // Update probability text
+    document.getElementById("probabilityText").innerText =
+        data.probability + "%";
+
+    // Update risk badge
+    const badge = document.getElementById("riskBadge");
+    badge.innerText = data.risk_level;
+    badge.className = "badge p-2 px-4 mb-3";
+
+    if (data.risk_level.includes("Low")) {
+        badge.classList.add("bg-success");
+    } else if (data.risk_level.includes("Medium")) {
+        badge.classList.add("bg-warning");
+    } else {
+        badge.classList.add("bg-danger");
+    }
+
+    // Recommendations (simple logic UI side)
+    let recommendations = "";
+
+    if (data.risk_level.includes("High")) {
+        recommendations = `
+            <ul class="text-secondary">
+                <li>Offer discount on renewal</li>
+                <li>Assign dedicated support agent</li>
+                <li>Bundle services for retention</li>
+            </ul>
+        `;
+    } else if (data.risk_level.includes("Medium")) {
+        recommendations = `
+            <ul class="text-secondary">
+                <li>Send engagement emails</li>
+                <li>Offer loyalty rewards</li>
+            </ul>
+        `;
+    } else {
+        recommendations = `
+            <ul class="text-secondary">
+                <li>Maintain current engagement</li>
+                <li>Upsell premium features</li>
+            </ul>
+        `;
+    }
+
+    document.getElementById("recommendationsList").innerHTML = recommendations;
+});
+</script>
+{% endblock %}

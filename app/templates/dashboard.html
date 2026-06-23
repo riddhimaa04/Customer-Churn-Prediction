@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Executive Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <h6 class="text-secondary text-uppercase small fw-bold">Total Customers</h6>
+                <h2 class="text-white">{{ stats.total_customers }}</h2>
+                <span class="text-success small"><i class="bi bi-arrow-up"></i> 3.2%</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <h6 class="text-secondary text-uppercase small fw-bold">Churn Rate</h6>
+                <h2 class="text-danger">{{ stats.churn_rate }}</h2>
+                <span class="text-danger small"><i class="bi bi-arrow-up"></i> 1.5%</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <h6 class="text-secondary text-uppercase small fw-bold">High Risk Segments</h6>
+                <h2 class="text-warning">{{ stats.high_risk }}</h2>
+                <span class="text-info small">Active monitoring</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <h6 class="text-secondary text-uppercase small fw-bold">Revenue At Risk</h6>
+                <h2 class="text-info">{{ stats.revenue_at_risk }}</h2>
+                <span class="text-secondary small">Monthly impact</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card glass-card p-3">
+            <h5 class="text-white mb-3">Churn by Contract Type</h5>
+            <div id="contractChart"></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card glass-card p-3">
+            <h5 class="text-white mb-3">Churn by Internet Service</h5>
+            <div id="internetChart"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card glass-card p-3">
+            <h5 class="text-white mb-3">Revenue Loss Trend (6 Months)</h5>
+            <div id="revenueTrendChart"></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card glass-card p-3">
+            <h5 class="text-white mb-3">Tenure Distribution</h5>
+            <div id="tenureChart"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

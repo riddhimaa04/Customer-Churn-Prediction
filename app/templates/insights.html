@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Strategic Insights{% endblock %}
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card glass-card p-4 h-100">
+            <h5 class="text-white mb-4">Financial Impact Summary</h5>
+            <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
+                <span class="text-secondary">Monthly Revenue Loss</span>
+                <span class="text-danger fw-bold">$42,400</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
+                <span class="text-secondary">Projected Annual Loss</span>
+                <span class="text-danger fw-bold">$508,800</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3 border-bottom border-secondary pb-2">
+                <span class="text-secondary">Average Customer Lifetime Value</span>
+                <span class="text-info fw-bold">$2,450</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="text-secondary">Retention Savings Potential</span>
+                <span class="text-success fw-bold">$185,000</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card glass-card p-4 h-100">
+            <h5 class="text-white mb-4">Executive Recommendations</h5>
+            <ul class="text-secondary">
+                <li class="mb-2"><strong class="text-info">Target Fiber Optic Users:</strong> High churn detected. Offer exclusive technical support bundles.</li>
+                <li class="mb-2"><strong class="text-info">Incentivize Long-term Contracts:</strong> Convert month-to-month users with a 15% discount on annual plans.</li>
+                <li class="mb-2"><strong class="text-info">Payment Automation:</strong> High churn among manual check payers. Provide one-time credit for setting up Autopay.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-12">
+        <div class="card glass-card">
+            <div class="card-header border-bottom border-secondary bg-transparent">
+                <h5 class="text-white mb-0">Retention Strategy Matrix</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Strategy</th>
+                                <th>Target Segment</th>
+                                <th>Expected Impact</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4">Service Reliability Bonus</td>
+                                <td>Month-to-Month</td>
+                                <td class="text-success">High</td>
+                                <td><span class="badge bg-danger">CRITICAL</span></td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">Security Suite Bundle</td>
+                                <td>Internet Users</td>
+                                <td class="text-info">Medium</td>
+                                <td><span class="badge bg-warning">HIGH</span></td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">Loyalty Rewards Program</td>
+                                <td>Tenure > 2 Years</td>
+                                <td class="text-info">Medium</td>
+                                <td><span class="badge bg-info">MEDIUM</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

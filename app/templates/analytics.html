@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Model Performance Analytics{% endblock %}
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-12">
+        <div class="card glass-card">
+            <div class="card-header border-bottom border-secondary bg-transparent">
+                <h5 class="text-white mb-0">Model Comparison Benchmarks</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Model Algorithm</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>AUC-ROC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4">Random Forest (Selected)</td>
+                                <td class="text-info">82.4%</td>
+                                <td class="text-info">80.1%</td>
+                                <td class="text-info">78.5%</td>
+                                <td class="text-info">79.3%</td>
+                                <td class="text-info">0.88</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">Logistic Regression</td>
+                                <td>80.2%</td>
+                                <td>77.4%</td>
+                                <td>75.1%</td>
+                                <td>76.2%</td>
+                                <td>0.84</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">Decision Tree</td>
+                                <td>76.8%</td>
+                                <td>74.2%</td>
+                                <td>73.9%</td>
+                                <td>74.0%</td>
+                                <td>0.79</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card glass-card p-3 text-center">
+            <h5 class="text-white mb-3">ROC Curve</h5>
+            <div id="rocCurve"></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card glass-card p-3 text-center">
+            <h5 class="text-white mb-3">Confusion Matrix</h5>
+            <div id="confusionMatrix"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card glass-card p-3">
+            <h5 class="text-white mb-3">Feature Importance (SHAP)</h5>
+            <div id="featureImportance"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
